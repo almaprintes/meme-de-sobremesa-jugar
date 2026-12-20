@@ -1,4 +1,4 @@
-import './apariencia.mjs?v=1';
+import './apariencia.mjs?v=2';
 import {cover,handoff,finale} from './presentacion.mjs?v=1';
 import {create,player,room,begin,move,proceed,GOAL,LIMIT,TURNS} from './reglas.mjs?v=1';
 const panel=document.querySelector('#house'), key='sobremesa-casa-v1';

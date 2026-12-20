@@ -1,4 +1,4 @@
-import './apariencia.mjs?v=1';
+import './apariencia.mjs?v=2';
 import {cover,handoff,finale} from './presentacion.mjs?v=1';
 import {groups,modes,create,role,vote} from './impostor-reglas.mjs?v=2';
 const panel=document.querySelector('#impostor-game'),key='sobremesa-impostorcillo-v2',statsKey='sobremesa-impostorcillo-stats-v2';

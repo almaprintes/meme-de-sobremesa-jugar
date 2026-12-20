@@ -1,20 +1,10 @@
-import {appearanceKey,palettes,readAppearance,applyAppearance} from './familia/apariencia.mjs?v=1';
+import './familia/apariencia.mjs?v=2';
 import {trophy} from './familia/presentacion.mjs?v=1';
 import {images,captions,captionCodes,packOptions} from './deck.mjs?v=10';
 import {create,deal,submit,award,advance,finish,restore,roundPicture,judgeFor,finalCards} from './game.mjs?v=10';
 const screen=document.querySelector('#screen'),quit=document.querySelector('#quit'),key='sobremesa-v1';
 let g=null, selected=null, setup=['','',''], pack=packOptions[0].id, view='menu', celebrateNextEnd=false;
 try{g=restore(JSON.parse(localStorage.getItem(key)))}catch{}
-let appearance=readAppearance();
-const defaultAppearance={buttons:'violeta',cards:'azul'};
-function paintAppearance(){applyAppearance(appearance);}
-function setAppearance(group,color){
- if(!Object.hasOwn(defaultAppearance,group)||!Object.hasOwn(palettes,color))return;
- appearance[group]=color;paintAppearance();
- try{localStorage.setItem(appearanceKey,JSON.stringify(appearance))}catch{}
- screen.querySelectorAll('[data-theme-group]').forEach(b=>b.setAttribute('aria-pressed',String(appearance[b.dataset.themeGroup]===b.dataset.themeColor)));
-}
-paintAppearance();
 const esc=(x)=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const button=(label,action,style='full')=>'<button type="button" class="'+style+'" data-do="'+action+'">'+label+'</button>';
 const picture=()=>{
@@ -34,21 +24,10 @@ const backToMenu=()=>button('‹ Menú principal','menu','quiet menu-back');
 function cover(){
  const hasSave=g&&g.phase!=='end';
  const primary=hasSave?button('Continuar partida','continue','cover-button cover-primary'):button('Nueva partida','setup','cover-button cover-primary');
- return '<div class="cover"><div class="cover-inner"><p class="cover-eyebrow"><span aria-hidden="true"></span> EL JUEGO DE LA MESA</p><h1 tabindex="-1">Cuál es el <span>Meme</span></h1><p class="cover-copy">Una foto imposible. La frase perfecta. Y un juez al que hay que hacer reír.</p><div class="cover-art" aria-hidden="true"><div class="cover-card cover-card-left"><img src="./fotos/absurdo/ganso-con-gafas.jpg" alt=""></div><div class="cover-card cover-card-right"><img src="./fotos/canaria/lagarto-del-banquete.jpg" alt=""></div><div class="cover-card cover-card-front"><img src="./fotos/absurdo/mapache-de-gala.jpg" alt=""><span>EL PIE DE FOTO LO PONES TÚ</span></div></div><div class="cover-actions">'+primary+(hasSave?button('Nueva partida','setup','cover-button quiet'):'')+button('Cómo jugar','help','cover-button quiet')+button('Ajustes','settings','cover-button quiet')+(g?.phase==='end'?button('Ver último marcador','continue','cover-button quiet'):'')+'</div><p class="cover-meta">3–8 PERSONAS <span aria-hidden="true">·</span> UN SOLO MÓVIL</p></div></div>';
+ return '<div class="cover"><div class="cover-inner"><p class="cover-eyebrow"><span aria-hidden="true"></span> EL JUEGO DE LA MESA</p><h1 tabindex="-1">Cuál es el <span>Meme</span></h1><p class="cover-copy">Una foto imposible. La frase perfecta. Y un juez al que hay que hacer reír.</p><div class="cover-art" aria-hidden="true"><div class="cover-card cover-card-left"><img src="./fotos/absurdo/ganso-con-gafas.jpg" alt=""></div><div class="cover-card cover-card-right"><img src="./fotos/canaria/lagarto-del-banquete.jpg" alt=""></div><div class="cover-card cover-card-front"><img src="./fotos/absurdo/mapache-de-gala.jpg" alt=""><span>EL PIE DE FOTO LO PONES TÚ</span></div></div><div class="cover-actions">'+primary+(hasSave?button('Nueva partida','setup','cover-button quiet'):'')+button('Cómo jugar','help','cover-button quiet')+(g?.phase==='end'?button('Ver último marcador','continue','cover-button quiet'):'')+'</div><p class="cover-meta">3–8 PERSONAS <span aria-hidden="true">·</span> UN SOLO MÓVIL</p></div></div>';
 }
 function rules(){
  return backToMenu()+head('Reglas','Cómo jugar','No hace falta instalar nada. Solo pasarse el móvil.')+'<ol class="menu-rules"><li><strong>Mirad la foto.</strong> Cada ronda tiene un meme nuevo y una persona distinta hace de juez.</li><li><strong>Elegid una frase.</strong> Cuando veáis vuestro nombre, coged el móvil y jugad una carta sin enseñarla.</li><li><strong>El juez da el punto.</strong> Las frases se muestran mezcladas y sin autor. La más graciosa gana.</li></ol><p class="sub">Las cartas que no jugaste se quedan en tu mano y repones la que usaste. La partida dura lo que decidáis.</p>'+button('Volver al menú','menu');
-}
-
-function themeChoices(group,title){
- return '<fieldset class="theme-group"><legend>'+title+'</legend><div class="theme-options">'+Object.entries(palettes).map(([id,{label,rgb}])=>
-  '<button type="button" class="theme-choice" data-theme-group="'+group+'" data-theme-color="'+id+'" aria-pressed="'+(appearance[group]===id)+'" style="--swatch-rgb:'+rgb+'"><span class="theme-dot" aria-hidden="true"></span>'+label+'</button>').join('')+'</div></fieldset>';
-}
-function settings(){
- return backToMenu()+head('Configuración','Ajustes de color','Elige por separado la luz de los botones y la de las cartas.')+
- '<div class="panel theme-panel">'+themeChoices('buttons','Botones')+themeChoices('cards','Cartas')+'</div>'+
- '<div class="theme-preview"><h2>Vista previa</h2><span class="glass-demo-button">Botón de ejemplo</span><p class="quote glass-demo-card"><span>Cuando dices «una más» y ya son las dos.</span><span class="card-code">#0012</span></p></div>'+
- '<p class="tip">Los colores se guardan en este navegador.</p>';
 }
 
 function podium(){
@@ -75,7 +54,6 @@ function render(focus=false){
  quit.hidden=view!=='game'||!g||g.phase==='end';
  if(view==='menu')screen.innerHTML=cover();
  else if(view==='help')screen.innerHTML=rules();
- else if(view==='settings')screen.innerHTML=settings();
  else if(view==='setup'){
  screen.innerHTML=backToMenu()+head('Nueva partida','Preparad la mesa','Poned vuestros nombres y elegid un mazo.')+'<form class="stack panel" id="setup"><div class="row"><h2>¿Quién juega?</h2><span class="tip">3 a 8 personas</span></div><div class="names">'+setup.map((n,i)=>'<label class="field">Jugador '+(i+1)+'<input autocomplete="off" maxlength="24" name="p'+i+'" value="'+esc(n)+'" placeholder="Nombre"></label>').join('')+'</div><div class="row">'+(setup.length<8?button('+ Añadir','add','quiet'):'')+(setup.length>3?button('Quitar último','remove','quiet'):'')+'</div><label class="field">Mazo<select name="pack">'+packOptions.map(o=>'<option value="'+esc(o.id)+'" '+(o.id===pack?'selected':'')+'>'+esc(o.label)+' · '+o.count+' cartas</option>').join('')+'</select></label><p class="tip">Sin límite de rondas. Podéis terminar cuando queráis.</p><p class="error" role="status" id="error" hidden></p><button>Empezar partida</button></form>'+lookupBox;
  }
@@ -115,7 +93,6 @@ screen.addEventListener('input',e=>{
 });
 screen.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.themeGroup){setAppearance(b.dataset.themeGroup,b.dataset.themeColor);return;}
  if(b.dataset.id!==undefined){
  selected=Number(b.dataset.id);
  screen.querySelectorAll('[data-id]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
@@ -124,7 +101,6 @@ screen.addEventListener('click',e=>{
  switch(b.dataset.do){
  case 'menu':view='menu';break;
  case 'help':view='help';break;
- case 'settings':view='settings';break;
  case 'setup':if(g){setup=[...g.names];pack=packOptions.some(o=>o.id===g.pack)?g.pack:'todos';}view='setup';break;
  case 'continue':if(!g)return;view='game';break;
  case 'add': case 'remove': read(screen.querySelector('form'));if(b.dataset.do==='add')setup.push('');else setup.pop();render();if(b.dataset.do==='add')screen.querySelector('input:last-child[name="p'+(setup.length-1)+'"]')?.focus();return;

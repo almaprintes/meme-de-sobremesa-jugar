@@ -1,4 +1,4 @@
-import './apariencia.mjs?v=1';
+import './apariencia.mjs?v=2';
 import {cover,handoff,finale} from './presentacion.mjs?v=1';
 import { cards, allowed, ROUNDS, newGame, vote, next, scores, restore, levels, isLevel, defaultLevel } from './colada-reglas.mjs?v=2';
 const STORE='sobremesa-colada-v2';

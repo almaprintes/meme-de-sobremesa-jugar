@@ -1,0 +1,44 @@
+/* Theme colors affect the shared scene and trim, not game content or mechanics. */
+html[data-skin=navidad]{--top:#204b39;--edge:#772a374a;--ground:#0e1e1b;--base:#132b23;--glow:#4f9d6f75;--scene:#17342a;--season-gold:#ffe0a6;--frame:#a34548;--tint:#fff4df;--detail:#fff3dc8a;--motif:radial-gradient(circle at 23% 27%,var(--detail) 0 1px,transparent 1.8px),radial-gradient(circle at 78% 66%,#ffffff66 0 1.2px,transparent 1.9px);--motif-size:42px 49px,69px 74px}
+html[data-skin=grinch]{--top:#3d5423;--edge:#8a35344a;--ground:#111e14;--base:#273c1c;--glow:#8fae435b;--scene:#24371c;--season-gold:#edffa6;--frame:#992e45;--tint:#e7f3b1;--detail:#d2f47d3a;--motif:repeating-linear-gradient(124deg,transparent 0 15px,var(--detail) 16px 17px,transparent 18px 34px);--motif-size:auto}
+html[data-skin=halloween]{--top:#572c43;--edge:#a84b284f;--ground:#1a1025;--base:#2f1d33;--glow:#d8693d68;--scene:#3c2339;--season-gold:#ffd5a1;--frame:#743d53;--tint:#f4c18c;--detail:#ffc87a37;--motif:repeating-conic-gradient(from 6deg at 88% 0%,transparent 0 11deg,var(--detail) 12deg 13deg,transparent 14deg 23deg);--motif-size:auto}
+html[data-skin=arcade]{--top:#3c205d;--edge:#9c1b804a;--ground:#100925;--base:#252244;--glow:#cc54bf71;--scene:#2b2049;--season-gold:#ffc3f4;--frame:#653c89;--tint:#f0bbf9;--detail:#79dafa26;--motif:linear-gradient(90deg,var(--detail) 1px,transparent 1px),linear-gradient(var(--detail) 1px,transparent 1px);--motif-size:21px 21px}
+html[data-skin=estrellas]{--top:#233d70;--edge:#514fa849;--ground:#0b152d;--base:#172449;--glow:#617fc278;--scene:#192c50;--season-gold:#d0e7ff;--frame:#493573;--tint:#d5e8ff;--detail:#daeeffa0;--motif:radial-gradient(circle at 18% 44%,var(--detail) 0 1px,transparent 1.6px),radial-gradient(circle at 56% 20%,#c9d6ff66 0 1px,transparent 1.8px),radial-gradient(circle at 82% 72%,#ffffffaa 0 1.5px,transparent 2.2px);--motif-size:49px 67px,73px 87px,154px 103px}
+html[data-skin]:not([data-skin=clasico]) body.family-ui{
+ background:radial-gradient(ellipse at 80% 6%,var(--top),transparent 62%),radial-gradient(ellipse at 7% 36%,var(--edge),transparent 56%),linear-gradient(151deg,var(--base),var(--ground) 62%);
+}
+html[data-skin]:not([data-skin=clasico]) .family-ui main header.family-header{background:linear-gradient(170deg,var(--base),var(--ground) 80%)}
+html[data-skin]:not([data-skin=clasico]) .family-ui .cover{--menu-gold:var(--season-gold);background:radial-gradient(ellipse at 74% 44%,var(--glow),transparent 62%),linear-gradient(147deg,var(--scene),var(--ground) 76%);border-color:rgba(var(--button-rgb),.55)}
+html[data-skin]:not([data-skin=clasico]) .family-ui .cover::before{background:var(--motif);background-size:var(--motif-size);mask-image:linear-gradient(240deg,#000 5%,transparent 82%);opacity:.75}
+html[data-skin]:not([data-skin=clasico]) .family-ui .cover :is(h1 span,.cover-eyebrow,.cover-meta span){color:var(--season-gold,#fae3aa)}
+html[data-skin]:not([data-skin=clasico]) .family-ui .family-cover .cover-card b{background:radial-gradient(ellipse at 49% 77%,var(--glow),var(--base) 67%,var(--ground));color:var(--tint)}
+html[data-skin]:not([data-skin=clasico]) .family-ui .cover-card-left{background:var(--frame)}
+html[data-skin]:not([data-skin=clasico]) .family-ui .cover-card-right{background:var(--top)}
+html[data-skin]:not([data-skin=clasico]) .family-ui .cover-card.cover-card-front{background:var(--tint)}
+html[data-skin]:not([data-skin=clasico]) .family-ui :is(.panel,.menu-rules li){
+ background:radial-gradient(ellipse at 100% 0,rgba(var(--card-rgb),.13),transparent 65%),linear-gradient(150deg,var(--scene),var(--ground));border-color:rgba(var(--card-rgb),.5)}
+html[data-skin]:not([data-skin=clasico]) .family-ui .portal .box{background:linear-gradient(151deg,var(--scene),var(--ground) 66%)}
+
+.family-ui main header.portal-header #personalizar{font-size:.79rem;min-height:44px;padding:.44rem .71rem;max-width:100%}
+.family-ui .portal-header .brand{white-space:nowrap;letter-spacing:.065em}
+.family-ui #personalizacion{scroll-margin-block-start:.45rem;margin:0 0 1.05rem;padding:clamp(.85rem,3vw,1.35rem)}
+.family-ui .prefs-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.45rem;margin-bottom:.6rem}
+.family-ui .prefs-head h2{color:#fff6ea;font:850 clamp(1.3rem,5vw,2.1rem)/1.08 system-ui,sans-serif}
+.family-ui .prefs-head h2:focus{outline:none}
+.family-ui .prefs-head p{color:var(--muted);max-width:44ch;font-size:.86rem;margin-top:.32rem}
+.family-ui main .prefs-head button{min-height:44px;font-size:.8rem;flex:none;padding:.35rem .7rem}
+.family-ui .prefs-content{display:grid;gap:.9rem}
+.family-ui .preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.family-ui main .preset{position:relative;display:grid;align-content:center;justify-items:start;gap:.3rem;min-height:96px;line-height:1.13;isolation:isolate;padding:.58rem;border-color:#ad8cc96b;--swatch-rgb:var(--button-rgb)}
+.family-ui .preset::before{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(ellipse at 85% 15%,rgba(var(--preset-rgb),.38),transparent 79%);pointer-events:none}
+.family-ui .preset[data-preset=clasico]{--preset-rgb:190,115,255}.family-ui .preset[data-preset=navidad]{--preset-rgb:78,212,159}.family-ui .preset[data-preset=grinch]{--preset-rgb:177,231,83}.family-ui .preset[data-preset=halloween]{--preset-rgb:255,151,73}.family-ui .preset[data-preset=arcade]{--preset-rgb:252,112,215}.family-ui .preset[data-preset=estrellas]{--preset-rgb:153,213,255}
+.family-ui .preset-symbol{color:rgb(var(--preset-rgb));font-size:1.4rem;line-height:1;text-shadow:0 0 .65rem rgba(var(--preset-rgb),.5)}
+.family-ui .preset small{font-weight:560;font-size:.68rem;color:#efe7f6}
+.family-ui .prefs-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:.52rem}
+.family-ui .prefs-preview h3{grid-column:1/-1;margin:0;font:750 .82rem/1.1 system-ui,sans-serif}
+.family-ui .prefs-preview .quote{font-size:.85rem;min-height:48px}
+.family-ui .prefs-preview .card-code{display:none}
+.family-ui .prefs-colors summary{cursor:pointer;min-height:44px;padding:.65rem .15rem;font-size:.88rem;font-weight:840}
+.family-ui .prefs-colors .theme-options{grid-template-columns:repeat(auto-fit,minmax(min(7.5rem,100%),1fr))}
+.family-ui .prefs-content~[role=status]{font-size:.8rem;color:var(--muted);margin:.36rem 0 0;min-height:1.12em}
+@media(max-width:415px){.family-ui .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.family-ui main .preset{min-height:74px;padding:.5rem}.family-ui .preset-symbol{font-size:1.17rem}}
