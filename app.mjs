@@ -1,7 +1,7 @@
 import {images,captions,captionCodes,packOptions} from './deck.mjs';
 import {create,deal,submit,award,advance,finish,restore,roundPicture,judgeFor,finalCards} from './game.mjs?v=3';
 const screen=document.querySelector('#screen'),quit=document.querySelector('#quit'),key='sobremesa-v1';
-let g=null, selected=null, setup=['','',''], pack=packOptions[0].id, view='menu';
+let g=null, selected=null, setup=['','',''], pack=packOptions[0].id, view='menu', celebrateNextEnd=false;
 try{g=restore(JSON.parse(localStorage.getItem(key)))}catch{}
 const appearanceKey='sobremesa-apariencia-v1';
 const palettes={
@@ -64,6 +64,27 @@ function settings(){
  '<div class="theme-preview"><h2>Vista previa</h2><span class="glass-demo-button">Botón de ejemplo</span><p class="quote glass-demo-card"><span>Cuando dices «una más» y ya son las dos.</span><span class="card-code">#0012</span></p></div>'+
  '<p class="tip">Los colores se guardan en este navegador.</p>';
 }
+
+const trophy='<svg class="victory-trophy" viewBox="0 0 96 88" aria-hidden="true" focusable="false"><defs><linearGradient id="trophy-metal" x2="1" y2="0"><stop stop-color="#aa6925"/><stop offset=".36" stop-color="#ffe4a0"/><stop offset=".58" stop-color="#fff5c8"/><stop offset="1" stop-color="#cc8730"/></linearGradient></defs><path d="M25 14H12v9c0 11 8 18 21 18m38-27h13v9c0 11-8 18-21 18" fill="none" stroke="#f6c45f" stroke-width="5"/><path d="M23 8h50v14c0 14-9 24-21 27v15h10l4 5v6H30v-6l4-5h10V49c-12-3-21-13-21-27z" fill="url(#trophy-metal)" stroke="#ffedac" stroke-width="1.5"/><path d="M48 14l3.5 8 8.5 1-6.5 5.5 2 8.5-7.5-4.5-7.5 4.5 2-8.5L36 23l8.5-1z" fill="#a96328"/><path d="M31 80h34M28 75h40" stroke="#e9b85b" stroke-width="2.5" stroke-linecap="round"/></svg>';
+function podium(){
+ const sorted=g.names.map((name,i)=>({name,points:g.points[i],i})).sort((a,b)=>b.points-a.points||a.i-b.i);
+ let rank=0;
+ return '<ol class="victory-ranks">'+sorted.map(({name,points},i)=>{
+  if(!i||points!==sorted[i-1].points)rank=i+1;
+  return '<li'+(rank===1&&points>0?' class="victory-lead"':'')+'><span class="rank-medal"><span class="rank-sr">Puesto </span>'+rank+'</span><span class="rank-name">'+esc(name)+'</span><b>'+points+' '+(points===1?'punto':'puntos')+'</b></li>';
+ }).join('')+'</ol>';
+}
+const confetti=()=>'<div class="victory-confetti" aria-hidden="true">'+Array.from({length:24},(_,i)=>
+ '<i style="--x:'+((i*37+7)%100)+'%;--delay:'+((i*17)%64*10)+'ms;--sway:'+(((i*19)%45)-22)+'px;--spin:'+(i%2===0?1:-1)*370+'deg;--hue:'+([43,330,186,258,65][i%5])+'"></i>').join('')+'</div>';
+function finale(celebrate){
+ const max=Math.max(...g.points), winners=g.names.filter((_,i)=>g.points[i]===max);
+ const count=g.points.reduce((a,b)=>a+b,0);
+ const caption=max===0?'Sin rondas puntuadas':winners.length>1?'¡Empate en cabeza!':'¡Gana '+esc(winners[0])+'!';
+ const tied=max>0&&winners.length>1?'<p class="victory-tie">'+esc(winners.join(' · '))+'</p>':'';
+ const rounds=count+' '+(count===1?'ronda puntuada':'rondas puntuadas');
+ const pts=max+' '+(max===1?'punto':'puntos')+(winners.length>1?' cada uno':'');
+ return '<div class="victory-page"><section class="victory-stage'+(!max?' victory-quiet':'')+'" aria-labelledby="final-title">'+(max?trophy:'')+'<p class="victory-kicker">'+(max?'✦ FINAL DE PARTIDA ✦':'FIN DE LA PARTIDA')+'</p><h1 id="final-title" tabindex="-1">'+caption+'</h1>'+tied+'<p class="victory-stats">'+(max?'<b>'+pts+'</b>':'')+'<span>'+rounds+'</span></p>'+(celebrate&&max?confetti():'')+'</section>'+button('Revancha','replay','victory-rematch full')+'<section class="victory-board" aria-labelledby="final-ranks"><h2 id="final-ranks">Clasificación final</h2>'+podium()+'</section><div class="victory-secondary">'+button('Cambiar jugadores','setup','quiet full')+button('Menú principal','menu','quiet full')+'</div></div>';
+}
 function render(focus=false){
  screen.dataset.view=view;
  quit.hidden=view!=='game'||!g||g.phase==='end';
@@ -86,8 +107,7 @@ function render(focus=false){
  screen.innerHTML='<div class="stack">'+head(round()+' · resultado',esc(g.names[g.winner.p])+' suma un punto')+picture()+'<p class="quote">'+phrase(g.winner.id)+codeBadge(g.winner.id)+'</p><h2>Marcador</h2>'+standings()+button('Siguiente ronda','advance')+button('Terminar partida','finish','quiet full')+'</div>';
  }
  else {
- const max=Math.max(...g.points), winners=g.names.filter((_,i)=>g.points[i]===max);
- screen.innerHTML='<div class="stack"><div class="hero"><span class="emoji" aria-hidden="true">🏆</span></div>'+head('Fin de la partida',max===0?'Sin rondas puntuadas':winners.length>1?'¡Empate!':'¡Gana '+esc(winners[0])+'!',max===0?'':winners.length>1?esc(winners.join(', '))+' comparten el primer puesto.':'La mesa ya pide revancha.')+standings()+button('Revancha','replay')+button('Cambiar jugadores','setup','quiet full')+button('Menú principal','menu','quiet full')+'</div>';
+ screen.innerHTML=finale(celebrateNextEnd);celebrateNextEnd=false;
  }
  if(focus){window.scrollTo(0,0);(screen.querySelector('h1'))?.focus({preventScroll:true})}
 }
@@ -129,7 +149,7 @@ screen.addEventListener('click',e=>{
  case 'submit':if(!submit(g,selected))return;break;
  case 'award':if(!award(g,selected))return;break;
  case 'advance':advance(g);break;
- case 'finish':if(g.phase!=='result'||!finish(g))return;break;
+ case 'finish':if(g.phase!=='result'||!finish(g))return;celebrateNextEnd=true;break;
  case 'replay':g=create(g.names,Math.random,g.pack??'clasico');break;
  default:return;
  }
@@ -137,7 +157,7 @@ screen.addEventListener('click',e=>{
 });
 quit.addEventListener('click',()=>{
  if(g&&confirm('¿Terminar la partida y ver el marcador final? Se conservan los puntos de las rondas terminadas.')){
-  finish(g);selected=null;save();render(true);
+  celebrateNextEnd=finish(g);selected=null;save();render(true);
  }
 });
 render();
