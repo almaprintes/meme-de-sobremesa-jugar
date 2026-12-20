@@ -196,3 +196,10 @@ main .victory-secondary button{font-size:.82rem;padding:.5rem .3rem}
 .victory-confetti i{position:absolute;left:var(--x);top:-12px;width:5px;height:10px;border-radius:2px;background:hsl(var(--hue) 95% 73%);opacity:0}
 @media(prefers-reduced-motion:no-preference){.victory-confetti i{animation:victory-fall 1.15s var(--delay) ease-in both}}
 @keyframes victory-fall{0%{opacity:0;transform:translate(0,-12px) rotate(0)}12%,72%{opacity:.92}100%{opacity:0;transform:translate(var(--sway),17rem) rotate(var(--spin))}}
+
+/* La Sobremesa collection navigation. */
+main header .family-nav-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 .72rem;max-width:100%;flex-shrink:0;border:1px solid #e8c99568;border-radius:2rem;color:#ffe9bd;background:#221a31;text-decoration:none;font-size:.78rem;font-weight:800;line-height:1.1;white-space:nowrap;box-shadow:inset 0 1px 0 #fff2}
+main header .family-nav-back:focus-visible{outline:2px solid #fff0b0;outline-offset:3px}
+main header:has(.family-nav-back){flex-wrap:wrap;justify-content:space-between;gap:.45rem}
+main header:has(.family-nav-back) .brand{min-width:0}
+@media(max-width:430px){main header:has(.family-nav-back) .brand{order:3;flex:1 0 100%;font-size:.92rem}main header .family-nav-back{font-size:.76rem}}
