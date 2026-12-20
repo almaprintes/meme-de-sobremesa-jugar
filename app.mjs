@@ -1,7 +1,7 @@
 import {images,captions,captionCodes,packOptions} from './deck.mjs';
 import {create,deal,submit,award,advance,finish,restore,roundPicture,judgeFor,finalCards} from './game.mjs?v=3';
 const screen=document.querySelector('#screen'),quit=document.querySelector('#quit'),key='sobremesa-v1';
-let g=null, selected=null, setup=['','',''], pack=packOptions[0].id;
+let g=null, selected=null, setup=['','',''], pack=packOptions[0].id, view='menu';
 try{g=restore(JSON.parse(localStorage.getItem(key)))}catch{}
 const esc=(x)=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const button=(label,action,style='full')=>'<button type="button" class="'+style+'" data-do="'+action+'">'+label+'</button>';
@@ -18,10 +18,23 @@ const head=(tag,title,sub='')=>'<p class="kicker">'+tag+'</p><h1 tabindex="-1">'
 const round=()=> 'Ronda '+(g.round+1);
 const standings=()=>'<div class="panel">'+g.names.map((n,i)=>[n,g.points[i]]).sort((a,b)=>b[1]-a[1]).map(([n,p])=>'<div class="row score"><span>'+esc(n)+'</span><b>'+p+' '+(p===1?'punto':'puntos')+'</b></div>').join('')+'</div>';
 function save(){try{g?localStorage.setItem(key,JSON.stringify(g)):localStorage.removeItem(key)}catch{}}
+const backToMenu=()=>button('‹ Menú principal','menu','quiet menu-back');
+function cover(){
+ const hasSave=g&&g.phase!=='end';
+ const primary=hasSave?button('Continuar partida','continue','cover-button cover-primary'):button('Nueva partida','setup','cover-button cover-primary');
+ return '<div class="cover"><div class="cover-inner"><p class="cover-eyebrow"><span aria-hidden="true"></span> EL JUEGO DE LA MESA</p><h1 tabindex="-1">Meme de <span>Sobremesa</span></h1><p class="cover-copy">Una foto imposible. La frase perfecta. Y un juez al que hay que hacer reír.</p><div class="cover-art" aria-hidden="true"><div class="cover-card cover-card-left"><img src="./fotos/absurdo/ganso-con-gafas.jpg" alt=""></div><div class="cover-card cover-card-right"><img src="./fotos/canaria/lagarto-del-banquete.jpg" alt=""></div><div class="cover-card cover-card-front"><img src="./fotos/absurdo/mapache-de-gala.jpg" alt=""><span>EL PIE DE FOTO LO PONES TÚ</span></div></div><div class="cover-actions">'+primary+(hasSave?button('Nueva partida','setup','cover-button quiet'):'')+button('Cómo jugar','help','cover-button quiet')+(g?.phase==='end'?button('Ver último marcador','continue','cover-button quiet'):'')+'</div><p class="cover-meta">3–8 PERSONAS <span aria-hidden="true">·</span> UN SOLO MÓVIL</p></div></div>';
+}
+function rules(){
+ return backToMenu()+head('Reglas','Cómo jugar','No hace falta instalar nada. Solo pasarse el móvil.')+'<ol class="menu-rules"><li><strong>Mirad la foto.</strong> Cada ronda tiene un meme nuevo y una persona distinta hace de juez.</li><li><strong>Elegid una frase.</strong> Cuando veáis vuestro nombre, coged el móvil y jugad una carta sin enseñarla.</li><li><strong>El juez da el punto.</strong> Las frases se muestran mezcladas y sin autor. La más graciosa gana.</li></ol><p class="sub">Las cartas que no jugaste se quedan en tu mano y repones la que usaste. La partida dura lo que decidáis.</p>'+button('Volver al menú','menu');
+}
+
 function render(focus=false){
- quit.hidden=!g||g.phase==='end';
- if(!g){
- screen.innerHTML='<div class="hero"><span class="emoji" aria-hidden="true">🐸 🍿 🐱</span></div>'+head('Juego de sobremesa','¿Quién le pone el mejor pie de foto?','Elegid la frase que mejor quede con la imagen. Se juega por turnos y en cada ronda cambia quien elige la ganadora.')+'<form class="stack panel" id="setup"><div class="row"><h2>¿Quién juega?</h2><span class="tip">3 a 8 personas</span></div><div class="names">'+setup.map((n,i)=>'<label class="field">Jugador '+(i+1)+'<input autocomplete="off" maxlength="24" name="p'+i+'" value="'+esc(n)+'" placeholder="Nombre"></label>').join('')+'</div><div class="row">'+(setup.length<8?button('+ Añadir','add','quiet'):'')+(setup.length>3?button('Quitar último','remove','quiet'):'')+'</div><label class="field">Mazo<select name="pack">'+packOptions.map(o=>'<option value="'+esc(o.id)+'" '+(o.id===pack?'selected':'')+'>'+esc(o.label)+' · '+o.count+' cartas</option>').join('')+'</select></label><p class="tip">Sin límite de rondas. Podéis terminar cuando queráis.</p><p class="error" role="status" id="error" hidden></p><button>Empezar partida</button></form>'+lookupBox;
+ screen.dataset.view=view;
+ quit.hidden=view!=='game'||!g||g.phase==='end';
+ if(view==='menu')screen.innerHTML=cover();
+ else if(view==='help')screen.innerHTML=rules();
+ else if(view==='setup'){
+ screen.innerHTML=backToMenu()+head('Nueva partida','Preparad la mesa','Poned vuestros nombres y elegid un mazo.')+'<form class="stack panel" id="setup"><div class="row"><h2>¿Quién juega?</h2><span class="tip">3 a 8 personas</span></div><div class="names">'+setup.map((n,i)=>'<label class="field">Jugador '+(i+1)+'<input autocomplete="off" maxlength="24" name="p'+i+'" value="'+esc(n)+'" placeholder="Nombre"></label>').join('')+'</div><div class="row">'+(setup.length<8?button('+ Añadir','add','quiet'):'')+(setup.length>3?button('Quitar último','remove','quiet'):'')+'</div><label class="field">Mazo<select name="pack">'+packOptions.map(o=>'<option value="'+esc(o.id)+'" '+(o.id===pack?'selected':'')+'>'+esc(o.label)+' · '+o.count+' cartas</option>').join('')+'</select></label><p class="tip">Sin límite de rondas. Podéis terminar cuando queráis.</p><p class="error" role="status" id="error" hidden></p><button>Empezar partida</button></form>'+lookupBox;
  }
  else if(g.phase==='intro')screen.innerHTML=head(round(),'La foto de la ronda','Juez: <strong>'+esc(g.names[judgeFor(g)])+'</strong>. '+(g.round===0?'El resto recibe cuatro frases y elige una.':'Conserváis vuestras frases y reponéis la que jugasteis. Los turnos se sortean de nuevo.'))+picture()+'<div class="actions">'+button('Repartir cartas','deal')+'</div>';
  else if(g.phase==='pass'||g.phase==='judgePass'){
@@ -37,14 +50,18 @@ function render(focus=false){
  }
  else {
  const max=Math.max(...g.points), winners=g.names.filter((_,i)=>g.points[i]===max);
- screen.innerHTML='<div class="stack"><div class="hero"><span class="emoji" aria-hidden="true">🏆</span></div>'+head('Fin de la partida',max===0?'Sin rondas puntuadas':winners.length>1?'¡Empate!':'¡Gana '+esc(winners[0])+'!',max===0?'':winners.length>1?esc(winners.join(', '))+' comparten el primer puesto.':'La mesa ya pide revancha.')+standings()+button('Revancha','replay')+button('Cambiar jugadores','new','quiet full')+'</div>';
+ screen.innerHTML='<div class="stack"><div class="hero"><span class="emoji" aria-hidden="true">🏆</span></div>'+head('Fin de la partida',max===0?'Sin rondas puntuadas':winners.length>1?'¡Empate!':'¡Gana '+esc(winners[0])+'!',max===0?'':winners.length>1?esc(winners.join(', '))+' comparten el primer puesto.':'La mesa ya pide revancha.')+standings()+button('Revancha','replay')+button('Cambiar jugadores','setup','quiet full')+button('Menú principal','menu','quiet full')+'</div>';
  }
  if(focus){window.scrollTo(0,0);(screen.querySelector('h1'))?.focus({preventScroll:true})}
 }
 function read(form){const data=new FormData(form);setup=setup.map((_,i)=>String(data.get('p'+i)??'').trim());pack=String(data.get('pack')??pack)}
 screen.addEventListener('submit',e=>{
  e.preventDefault();read(e.target);
- try{g=create(setup.filter(Boolean),Math.random,pack);save();render(true)}
+ try{
+  const fresh=create(setup.filter(Boolean),Math.random,pack);
+  if(g&&g.phase!=='end'&&!confirm('¿Empezar una partida nueva? Se sustituirá la partida en curso.'))return;
+  g=fresh;view='game';save();render(true);
+ }
  catch(err){const elem=screen.querySelector('#error');elem.hidden=false;elem.textContent=err.message}
 });
 screen.addEventListener('input',e=>{
@@ -62,6 +79,10 @@ screen.addEventListener('click',e=>{
  screen.querySelector('#confirm').disabled=false;return;
  }
  switch(b.dataset.do){
+ case 'menu':view='menu';break;
+ case 'help':view='help';break;
+ case 'setup':if(g){setup=[...g.names];pack=g.pack??pack;}view='setup';break;
+ case 'continue':if(!g)return;view='game';break;
  case 'add': case 'remove': read(screen.querySelector('form'));if(b.dataset.do==='add')setup.push('');else setup.pop();render();if(b.dataset.do==='add')screen.querySelector('input:last-child[name="p'+(setup.length-1)+'"]')?.focus();return;
  case 'deal':if(!deal(g))return;break;
  case 'pick':g.phase='pick';break;
@@ -71,7 +92,6 @@ screen.addEventListener('click',e=>{
  case 'advance':advance(g);break;
  case 'finish':if(g.phase!=='result'||!finish(g))return;break;
  case 'replay':g=create(g.names,Math.random,g.pack??'clasico');break;
- case 'new':setup=[...g.names];pack=g.pack??pack;g=null;break;
  default:return;
  }
  selected=null;save();render(true);
