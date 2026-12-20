@@ -1,0 +1,89 @@
+/* Only layout and component adaptations. Core button/card/header/cover styling
+   comes from the same style.css that Cuál es el Meme uses. */
+.family-ui a{text-decoration:none;color:inherit}
+.family-ui .shell{max-width:37rem}
+.family-ui .shell:has(.family-cover){max-width:62rem}
+.family-ui main header.family-header{font-family:inherit;position:sticky;z-index:5;top:env(safe-area-inset-top,0px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem;min-height:3.55rem}
+.family-ui main header .family-nav-back{color:#ffe9bd}
+.family-ui header .brand{white-space:normal;overflow-wrap:anywhere}
+.family-ui .family-header .logo{display:grid;place-items:center;font-size:.95rem;line-height:1;width:32px;height:32px}
+.family-ui .family-header.portal-header .family-id{min-width:0;color:#fae3aa;font-size:.66rem;font-weight:840;letter-spacing:.13em}
+.family-ui main:has(#screen[data-view=menu]) header.family-header{display:flex}
+.family-ui .view-content{padding-top:.45rem}
+.family-ui .view-content>section:first-child{padding-top:0}
+.family-ui .view-content>.family-cover{padding:0}
+.family-ui .family-cover .cover-inner{padding:clamp(1.05rem,3.8vw,3rem) clamp(1rem,5vw,3rem)}
+.family-ui .family-cover .cover-card b{display:grid;place-items:center;flex:1;color:#fff4e6;background:radial-gradient(ellipse at 50% 80%,#9167a0,#382946 67%,#231a31);border-radius:.5rem;border:1px solid #fff4;font:700 clamp(1.8rem,8vw,5rem)/1 Georgia,serif;text-shadow:0 2px #1e122b,0 0 1.15rem #ebcaffa0}
+.family-ui .family-cover .cover-card-left b{background:radial-gradient(ellipse at 70% 80%,#a66285,#3d2945)}
+.family-ui .family-cover .cover-card-right b{background:radial-gradient(ellipse at 50% 80%,#7963aa,#372c50)}
+.family-ui .family-cover .cover-card-front span{text-align:center}
+.family-ui .family-cover .cover-card-front{background:#fff0d3}
+.family-ui .family-cover .cover-actions .button{margin:0}
+.family-ui .eyebrow{font-size:.875rem;letter-spacing:.12em;font-weight:820;color:var(--lime);text-transform:uppercase;margin-bottom:.6rem;text-shadow:0 0 .85rem #dfaeff50}
+.family-ui .view-content h1:not(.cover h1){font:950 clamp(2rem,7.8vw,3.8rem)/1.02 system-ui,-apple-system,sans-serif;letter-spacing:-.063em;text-shadow:0 .12rem .45rem #0a071ab5,0 0 1.65rem #dda8ff40}
+.family-ui .view-content h1 em{font-style:normal;color:var(--lime)}
+.family-ui .view-content .handoff h1{text-shadow:none}
+.family-ui .view-content .lead{color:var(--muted);margin:.75rem 0 1rem}
+.family-ui .surface{margin:.8rem 0}
+.family-ui .surface summary{cursor:pointer;min-height:44px;display:list-item;padding:.56rem 0;font-weight:800}
+.family-ui details.surface p{color:var(--muted);margin-top:.45rem}
+.family-ui .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:.82rem 0 .62rem}
+.family-ui .actions .button{margin:0}
+.family-ui .button:not(.caption){margin:.18rem 0}
+.family-ui .wide{width:100%}
+.family-ui .name-grid,.family-ui .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.66rem}
+.family-ui label{display:grid;gap:.32rem;font-size:.86rem;font-weight:760;color:#eee2f1}
+.family-ui .field-grid{margin-bottom:.75rem}
+.family-ui .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:.34rem}
+.family-ui .stats div{display:grid;gap:.15rem}
+.family-ui .stats div+div{border-left:1px solid #fff2}
+.family-ui .stats span{color:var(--muted);font-size:.8rem}
+.family-ui .stats strong{font-variant-numeric:tabular-nums;color:#f8edff;font-size:1.28rem}
+.family-ui main .family-handoff,.family-ui .view-content>section.family-handoff:first-child{padding:clamp(1.2rem,6vw,2.4rem) 1rem;text-align:center}
+.family-ui .choices,.family-ui .lex-options,.family-ui .names-list{display:grid;gap:.62rem}
+.family-ui main .choices .caption,.family-ui main .lex-options .caption{width:100%;margin:0;justify-content:flex-start}
+.family-ui .choices .caption b,.family-ui .lex-options .caption .card-code{flex:none}
+.family-ui .choices .caption i{margin-left:auto}
+.family-ui .choices .caption small{display:block;color:#e8dff2;font-size:.8rem}
+.family-ui .lex-options .caption:active{transform:translateY(2px)}
+.family-ui .quote.family-quote{display:grid;justify-items:center;gap:.55rem;width:100%;margin:.85rem 0;text-align:center;overflow-wrap:anywhere}
+.family-ui .quote.family-quote strong{font-size:clamp(1.6rem,6vw,3rem);line-height:1.05}
+.family-ui .quote.family-quote p{margin:0}
+.family-ui .lex-reveal .eyebrow{margin:0}
+.family-ui .lex-reveal .lex-source{color:#f5dcff;text-decoration:underline;text-underline-offset:.2rem;line-height:1.3;min-height:44px;display:flex;align-items:center}
+.family-ui .lex-copy{color:var(--muted);margin:.68rem 0}
+.family-ui .timer{font:900 clamp(2.4rem,9vw,4.5rem)/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--lime)}
+.family-ui .steps{display:flex;gap:.3rem;margin-bottom:.9rem}
+.family-ui .steps i{flex:1;height:.25rem;background:#fff2;border-radius:1rem}
+.family-ui .steps i.current{background:rgb(var(--card-rgb));box-shadow:0 0 .5rem rgba(var(--card-rgb),.55)}
+.family-ui .event-seal{width:3.6rem;aspect-ratio:1;margin:.75rem auto;display:grid;place-items:center;border:1px solid rgba(var(--card-rgb),.67);border-radius:50%;color:#fff3dc;font-size:1.85rem;box-shadow:0 0 1.1rem rgba(var(--card-rgb),.27)}
+.family-ui .lex-setup fieldset{margin:0;padding:0;border:0;min-width:0}
+.family-ui .lex-setup legend{margin-bottom:.52rem;font-weight:800}
+.family-ui .lex-count{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.27rem}
+.family-ui .lex-count .theme-choice{justify-content:center;text-align:center}
+.family-ui .lex-difficulty{margin-top:1rem}
+.family-ui .lex-setup fieldset+fieldset{margin-top:1rem}
+.family-ui .lex-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.38rem}
+.family-ui .lex-levels .theme-choice{display:grid;align-content:start;gap:.2rem;grid-template-columns:1fr;padding:.52rem .43rem;min-height:73px;overflow-wrap:anywhere}
+.family-ui .lex-levels .theme-choice b{grid-row:1;width:max-content;border-radius:1rem;background:#39234b;border:1px solid #dcb0ff66;color:#f5dcff;padding:.08rem .3rem;font-size:.65rem}
+.family-ui .lex-levels .theme-choice small,.family-ui .lex-age{color:var(--muted);font-size:.72rem;line-height:1.29}
+.family-ui .lex-age{margin:.55rem 0 0}
+.family-ui .victory-stage{margin:.35rem 0 .72rem}
+.family-ui .victory-stage h1{color:#fff4d8}
+.family-ui .victory-ranks .rank-medal{color:#f5eafa}
+.family-ui .victory-ranks .victory-lead .rank-medal{color:#33230f}
+.family-ui footer{color:var(--muted);font-size:.68rem;letter-spacing:.13em;margin-top:1.2rem;line-height:1.4}
+.family-ui .portal{max-width:67rem}
+.family-ui .portal .family-cover{margin-bottom:1.2rem}
+.family-ui .portal .family-cover .cover-inner{padding-block:clamp(1.1rem,3vw,2.1rem)}
+.family-ui .portal .family-cover .cover-art{height:clamp(7.6rem,26vw,14rem)}
+.family-ui .portal .family-cover .cover-card{width:clamp(4.5rem,15vw,8.15rem)}
+.family-ui .portal .box{--accent:#fae3aa;--haze:rgba(var(--card-rgb),.36);position:relative;overflow:hidden;border:1px solid rgba(var(--card-rgb),.6);border-radius:.95rem;background:linear-gradient(180deg,#2c3546 0%,#202839 43%,#0a1322 51%,#0a1020 100%);box-shadow:inset 0 0 0 3px #0607119e,inset 0 0 0 4px #ffffff28,inset 0 10px 24px rgba(var(--card-rgb),.12),0 5px 13px #050611b0,0 0 .85rem rgba(var(--card-rgb),.3)}
+.family-ui .portal .box-action{align-self:flex-start;display:inline-flex;min-height:44px;padding:.44rem .9rem;gap:.5rem}
+.family-ui .portal .box-action b{color:#f7e5ff;margin:0}
+.family-ui .portal .box-art{border-color:rgba(var(--card-rgb),.45)}
+.family-ui .portal .box h2{color:#fff4e6}
+@media(min-width:650px){.family-ui .lex-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.family-ui main header.family-header:has(#quit[hidden]) .brand{order:initial;flex:0 1 auto}.family-ui main header .brand{font-size:.78rem}.family-ui .family-header .logo{width:25px;height:25px}}
+@media(max-width:340px){.family-ui main header.family-header .logo{display:none}.family-ui .lex-levels .theme-choice{font-size:.76rem}}
+@media(max-height:520px) and (orientation:landscape){.family-ui .shell{max-width:46rem}.family-ui .view-content h1:not(.cover h1){font-size:2.05rem}.family-ui main .family-handoff,.family-ui .view-content>section.family-handoff:first-child{padding:.8rem .85rem}.family-ui .portal .family-cover .cover-art{height:10rem}}

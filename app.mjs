@@ -1,27 +1,13 @@
+import {appearanceKey,palettes,readAppearance,applyAppearance} from './familia/apariencia.mjs?v=1';
+import {trophy} from './familia/presentacion.mjs?v=1';
 import {images,captions,captionCodes,packOptions} from './deck.mjs?v=10';
 import {create,deal,submit,award,advance,finish,restore,roundPicture,judgeFor,finalCards} from './game.mjs?v=10';
 const screen=document.querySelector('#screen'),quit=document.querySelector('#quit'),key='sobremesa-v1';
 let g=null, selected=null, setup=['','',''], pack=packOptions[0].id, view='menu', celebrateNextEnd=false;
 try{g=restore(JSON.parse(localStorage.getItem(key)))}catch{}
-const appearanceKey='sobremesa-apariencia-v1';
-const palettes={
- violeta:{label:'Violeta',rgb:'190,115,255'},
- azul:{label:'Azul eléctrico',rgb:'63,201,255'},
- verde:{label:'Verde lima',rgb:'177,231,83'},
- rojo:{label:'Rojo coral',rgb:'255,99,124'},
- dorado:{label:'Dorado',rgb:'255,196,105'}
-};
+let appearance=readAppearance();
 const defaultAppearance={buttons:'violeta',cards:'azul'};
-let appearance={...defaultAppearance};
-try{
- const stored=JSON.parse(localStorage.getItem(appearanceKey));
- for(const k of Object.keys(defaultAppearance))if(Object.hasOwn(palettes,stored?.[k]))appearance[k]=stored[k];
-}catch{}
-function paintAppearance(){
- const root=document.documentElement;
- root.style.setProperty('--button-rgb',palettes[appearance.buttons].rgb);
- root.style.setProperty('--card-rgb',palettes[appearance.cards].rgb);
-}
+function paintAppearance(){applyAppearance(appearance);}
 function setAppearance(group,color){
  if(!Object.hasOwn(defaultAppearance,group)||!Object.hasOwn(palettes,color))return;
  appearance[group]=color;paintAppearance();
@@ -65,7 +51,6 @@ function settings(){
  '<p class="tip">Los colores se guardan en este navegador.</p>';
 }
 
-const trophy='<svg class="victory-trophy" viewBox="0 0 96 88" aria-hidden="true" focusable="false"><defs><linearGradient id="trophy-metal" x2="1" y2="0"><stop stop-color="#aa6925"/><stop offset=".36" stop-color="#ffe4a0"/><stop offset=".58" stop-color="#fff5c8"/><stop offset="1" stop-color="#cc8730"/></linearGradient></defs><path d="M25 14H12v9c0 11 8 18 21 18m38-27h13v9c0 11-8 18-21 18" fill="none" stroke="#f6c45f" stroke-width="5"/><path d="M23 8h50v14c0 14-9 24-21 27v15h10l4 5v6H30v-6l4-5h10V49c-12-3-21-13-21-27z" fill="url(#trophy-metal)" stroke="#ffedac" stroke-width="1.5"/><path d="M48 14l3.5 8 8.5 1-6.5 5.5 2 8.5-7.5-4.5-7.5 4.5 2-8.5L36 23l8.5-1z" fill="#a96328"/><path d="M31 80h34M28 75h40" stroke="#e9b85b" stroke-width="2.5" stroke-linecap="round"/></svg>';
 function podium(){
  const sorted=g.names.map((name,i)=>({name,points:g.points[i],i})).sort((a,b)=>b.points-a.points||a.i-b.i);
  let rank=0;
