@@ -133,3 +133,30 @@ main .theme-choice{display:flex;align-items:center;justify-content:flex-start;ga
 .theme-dot{width:.9rem;height:.9rem;border-radius:100%;flex:none;background:rgb(var(--swatch-rgb));box-shadow:0 0 .56rem rgba(var(--swatch-rgb),.55)}
 main .theme-choice[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 1px #fff,0 0 .75rem rgba(var(--swatch-rgb),.55)}
 .theme-preview{display:grid;gap:.65rem;margin:1.25rem 0 .8rem}
+
+/* The header stays with the player, with the same smoked glass as the controls. */
+html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
+main:has(#screen[data-view=menu]) header{display:flex}
+main header{
+ position:sticky;top:env(safe-area-inset-top,0px);z-index:5;isolation:isolate;
+ min-height:3.55rem;padding:.38rem .55rem .38rem .65rem;margin-bottom:.78rem;
+ border:1px solid rgba(var(--button-rgb),.55);border-radius:1rem;
+ background:linear-gradient(180deg,#30273cf5,#12101def 57%,#1b1529f5);
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ box-shadow:inset 0 1px 0 #ffffff46,inset 0 -2px 6px rgba(var(--button-rgb),.26),0 .45rem .95rem #0a07159e,0 0 .95rem rgba(var(--button-rgb),.25)
+}
+main header .brand{min-width:0;font-size:clamp(.78rem,3.8vw,1.05rem);font-weight:860;letter-spacing:.045em;line-height:1.12}
+main header .logo{flex:none;color:#f9f2ff;background:radial-gradient(ellipse at 50% 100%,rgba(var(--button-rgb),.84),transparent 65%),linear-gradient(180deg,#453a58,#181224 76%);border:1px solid rgba(var(--button-rgb),.76);box-shadow:inset 0 1px #fff6,0 0 .68rem rgba(var(--button-rgb),.48)}
+main header #quit{flex:none;min-height:44px;padding:.44rem .77rem;font-size:.81rem}
+#screen:not([data-view=menu]){padding-top:.45rem}
+main input:not([type=checkbox]):not([type=radio]),main select{
+ --field-rgb:var(--button-rgb);font-size:16px;min-height:46px;color:#faf6ff;
+ border:1px solid rgba(var(--field-rgb),.65);border-radius:.85rem;
+ background:radial-gradient(ellipse at 50% 108%,rgba(var(--field-rgb),.28),transparent 66%),linear-gradient(180deg,#292a39,#121323 38%,#101021 65%,#21192e);
+ box-shadow:inset 0 1px 2px #ffffff38,inset 0 -2px 4px rgba(var(--field-rgb),.32),0 2px 0 #090814,0 4px 11px rgba(var(--field-rgb),.18);
+}
+main input::placeholder{color:#c6bbd4;opacity:1}
+main input:not([type=checkbox]):not([type=radio]):focus,main select:focus{
+ border-color:rgb(var(--field-rgb));outline:2px solid #fff9f5;outline-offset:2px;
+ box-shadow:inset 0 1px 2px #ffffff38,inset 0 -2px 4px rgba(var(--field-rgb),.52),0 0 .95rem rgba(var(--field-rgb),.44)
+}
