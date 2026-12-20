@@ -1,0 +1,24 @@
+.colada-page{--game-ink:#fad79c;--game-rgb:230,171,97;background:radial-gradient(ellipse at 70% 0%,#3c2946,transparent 37rem),#171125}
+.colada-page .shell{max-width:45rem}.colada-page .mast{position:sticky;z-index:5;top:0;background:#191325f7;box-shadow:0 6px 12px #100a183d}
+.colada-page .eyebrow,.colada-page h1 em{color:var(--game-ink)}
+.colada-page .tag{font-size:.64rem;letter-spacing:.1em}
+.lex-hero .lead{max-width:min(28ch,70%)}.lex-fan{pointer-events:none;position:absolute;z-index:-1;right:5%;top:18%;height:72%;width:28%;display:grid;place-items:center}
+.lex-fan>*{grid-area:1/1;display:grid;place-items:center;width:65%;aspect-ratio:3/4;border:.24rem double #f2d5a580;border-radius:.65rem;box-shadow:0 7px 17px #150c235c;background:#52353c}
+.lex-fan i:first-child{transform:translateX(-22%) rotate(-18deg)}.lex-fan i:nth-child(2){transform:translateX(20%) rotate(16deg);background:#34263f}.lex-fan b{transform:rotate(-5deg);background:linear-gradient(140deg,#d9a971,#956442);color:#271528;font:700 clamp(1.3rem,5vw,3rem) Georgia,serif}
+.colada-page .surface{border-color:#e6ab6155;background:linear-gradient(145deg,#32263f,#21192c);box-shadow:0 8px 20px #12081754,0 1px #fff1 inset}
+.colada-page .button{color:#fff4ea;min-height:44px;border:1px solid #e6ab6177;background:linear-gradient(#fff2,#fff0 50%,#e6ab6128),#2c2139;box-shadow:inset 0 1px 2px #fff3,0 4px #130e1b,0 8px 16px #e6ab6122}
+.colada-page .button.primary{color:#271827;border-color:#ffe8b7;background:linear-gradient(#fff2d6,#e8b477);box-shadow:inset 0 1px 2px #fffa,0 4px #67452d,0 8px 18px #e6ab6144}
+.colada-page button:active{transform:translateY(2px)}
+.lex-setup fieldset{margin:0;padding:0;border:0;min-width:0}.lex-setup legend{margin-bottom:.55rem;font-weight:750}.lex-count{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}
+.lex-count button{min-height:44px;padding:.3rem 0;border-radius:.55rem;border:1px solid #e6ab6165;background:#21182c;color:#fff4e8;font-weight:750}
+.lex-count button[aria-pressed=true]{background:#ffd293;color:#281629;border-color:#ffe5bd;box-shadow:0 0 .75rem #ffd29350}
+.lex-round{padding-top:1.55rem}.lex-round h1,.lex-handoff h1{font-size:clamp(2.4rem,9vw,4.65rem);letter-spacing:-.05em;line-height:1.03;overflow-wrap:anywhere}
+.lex-word{color:#ffe7bd}.lex-copy{color:#eadbeb;line-height:1.45;margin:.8rem 0}.lex-options{display:grid;gap:.55rem}.lex-option{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:center;text-align:left;gap:.7rem;min-height:58px;padding:.65rem .82rem;width:100%;border:1px solid #edc58e61;border-radius:.85rem;background:linear-gradient(150deg,#392c48,#21192d);box-shadow:inset 0 1px #fff1,0 4px 11px #100a1b66;color:#fff3e7;line-height:1.32}
+.lex-option span{display:grid;place-items:center;background:#201629;border:1px solid #edc58e66;border-radius:.45rem;min-height:2rem;font-weight:800;color:#ffe1a8}.lex-option:hover{border-color:#f1d0a6}
+.lex-handoff{text-align:center;padding:clamp(1.45rem,7vw,3rem) .9rem}.lex-handoff h1{color:#ffe2ab;margin:.18rem 0 .85rem}.lex-handoff p{margin:0 0 .45rem}.lex-handoff button{margin-top:1.3rem}
+.colada-page .lex-reveal{border-color:#c5e8a47a;background:linear-gradient(140deg,#2c3b38,#242131)}.colada-page .lex-reveal .eyebrow{color:#d4efa9;margin:0 0 .38rem}.colada-page .lex-answer{font:600 clamp(1.35rem,5vw,2rem)/1.22 Georgia,serif;color:#fff2df;margin:.3rem 0}
+.lex-source{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2rem;color:#cfe9ba;font-size:.81rem}
+.lex-score{list-style:none;padding:0;display:grid;gap:.42rem}.lex-score li{display:flex;gap:.6rem;align-items:center;padding:.65rem .8rem;background:#342743;border:1px solid #e6ab6165;border-radius:.55rem}.lex-score strong{margin-left:auto;color:#fad79c;font-variant-numeric:tabular-nums}
+@media(min-width:650px){.lex-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:500px) and (min-width:620px){.colada-page .mast{min-height:3.35rem}.lex-round{padding-top:.75rem}.lex-round h1{font-size:2.5rem}.colada-page footer{margin-top:.7rem}.lex-copy{margin:.48rem 0}}
+@media(max-width:420px){.lex-hero{padding:1.1rem}.lex-fan{right:1%;width:35%;opacity:.68}.colada-page .mast{min-height:3.6rem}}
