@@ -1,27 +1,32 @@
-import { cards, allowed, ROUNDS, newGame, vote, next, scores, restore } from './colada-reglas.mjs?v=1';
-const STORE='sobremesa-colada-v1';
+import { cards, allowed, ROUNDS, newGame, vote, next, scores, restore, levels, isLevel, defaultLevel } from './colada-reglas.mjs?v=2';
+const STORE='sobremesa-colada-v2';
 const root=document.querySelector('#colada');
 let saved={};
-try { saved=JSON.parse(localStorage.getItem(STORE)||'{}')||{}; } catch {}
+try { saved=JSON.parse(localStorage.getItem(STORE)||localStorage.getItem('sobremesa-colada-v1')||'{}')||{}; } catch {}
 let game=restore(saved.game);
-let used=Array.isArray(saved.used)?saved.used:[];
+const used=Object.fromEntries(Object.keys(levels).map(key=>[key,Array.isArray(saved.usedByLevel?.[key])?saved.usedByLevel[key]:(Array.isArray(saved.used)?saved.used:[])]));
+let level=isLevel(saved.level)?saved.level:defaultLevel;
 let playerCount=game?.count || (allowed.includes(saved.count)?saved.count:4);
 let screen='home';
 const marks=['A','B','C','D'];
 const button=(label,action,primary=false)=>`<button class="button ${primary?'primary':''}" data-action="${action}">${label}</button>`;
 function write(){
-  try {localStorage.setItem(STORE,JSON.stringify({game,used,count:playerCount}));} catch {}
+  try {localStorage.setItem(STORE,JSON.stringify({game,level,usedByLevel:used,count:playerCount}));} catch {}
 }
 function menu(){
  return `<section class="imp-hero lex-hero">
  <div aria-hidden="true" class="lex-fan"><i></i><i></i><b>Aa</b></div>
- <p class="eyebrow"><span></span> TRES MENTIRAS, UNA VERDAD</p>
+ <p class="eyebrow"><span></span> SOLO UNA ES VERDAD</p>
  <h1 tabindex="-1">La Definición<br><em>Colada</em></h1>
  <p class="lead">El diccionario es más raro de lo que parece.</p></section>
  <section class="surface lex-setup"><fieldset><legend>¿Cuántos jugáis?</legend>
  <div class="lex-count">${allowed.map(n=>`<button data-count="${n}" aria-pressed="${n===playerCount}">${n}</button>`).join('')}</div>
+ </fieldset>
+ <fieldset class="lex-difficulty"><legend>¿Qué nivel jugáis?</legend>
+ <div class="lex-levels">${Object.entries(levels).map(([key,l])=>`<button data-level="${key}" aria-pressed="${key===level}"><strong>${l.label}</strong><b>${l.age}</b><small>${l.detail}</small></button>`).join('')}</div>
+ <p class="lex-age">Edades orientativas. Si hay peques en la mesa, podéis jugar todos en su nivel.</p>
  </fieldset><div class="actions">${game&&game.phase!=='finish'?button('Continuar partida','resume',true):''}${button('Nueva partida','start',!game||game.phase==='finish')}</div></section>
- <details class="surface"><summary>Cómo jugar</summary><p>En cada ronda sale una palabra y cuatro definiciones. Pasa el móvil: cada persona elige en secreto. Cuando todos votan, el juego revela la correcta. Cada acierto vale un punto.</p><p>Seis rondas, sin escribir. Al revelar puedes consultar el diccionario.</p></details>`;
+ <details class="surface"><summary>Cómo jugar</summary><p>En cada ronda sale una palabra y varias definiciones. Pasa el móvil: cada persona elige en secreto. Cuando todos votan, el juego revela la correcta. Cada acierto vale un punto.</p><p>Seis rondas, sin escribir. Peques tiene tres respuestas por palabra; los otros niveles, cuatro. Al revelar puedes consultar el diccionario.</p></details>`;
 }
 const heading=(suffix='')=>`<p class="eyebrow"><span></span> RONDA ${game.round+1} DE ${ROUNDS}${suffix}</p>`;
 function play(){
@@ -54,6 +59,12 @@ root.addEventListener('click',e=>{
   for(const b of root.querySelectorAll('[data-count]'))b.setAttribute('aria-pressed',String(b===el));
   return;
  }
+ if(el.hasAttribute('data-level')){
+  if(!isLevel(el.dataset.level))return;
+  level=el.dataset.level;write();
+  for(const b of root.querySelectorAll('[data-level]'))b.setAttribute('aria-pressed',String(b===el));
+  return;
+ }
  if(el.hasAttribute('data-vote')){
   if(screen==='game'&&game&&vote(game,game.ballot[game.round].order[Number(el.dataset.vote)])){write();draw(true);}
   return;
@@ -61,7 +72,12 @@ root.addEventListener('click',e=>{
  switch(el.dataset.action){
   case 'start':
    if(game&&game.phase!=='finish'&&!window.confirm('¿Empezar una partida nueva? Se perderá la partida en curso.'))return;
-   game=newGame(playerCount,used);used=game.used;screen='game';break;
+   if(screen==='game'&&game?.phase==='finish'){
+    playerCount=game.count;
+    if(isLevel(game.level))level=game.level;
+   }
+   game=newGame(playerCount,used[level],Math.random,level);
+   used[level]=game.used;screen='game';break;
   case 'resume': if(!game)return;screen='game';break;
   case 'ready': if(game?.phase!=='handoff')return;game.phase='vote';break;
   case 'next': if(!game||!next(game))return;break;
