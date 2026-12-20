@@ -1,5 +1,5 @@
-import {images,captions,captionCodes,packOptions} from './deck.mjs';
-import {create,deal,submit,award,advance,finish,restore,roundPicture,judgeFor,finalCards} from './game.mjs?v=3';
+import {images,captions,captionCodes,packOptions} from './deck.mjs?v=10';
+import {create,deal,submit,award,advance,finish,restore,roundPicture,judgeFor,finalCards} from './game.mjs?v=10';
 const screen=document.querySelector('#screen'),quit=document.querySelector('#quit'),key='sobremesa-v1';
 let g=null, selected=null, setup=['','',''], pack=packOptions[0].id, view='menu', celebrateNextEnd=false;
 try{g=restore(JSON.parse(localStorage.getItem(key)))}catch{}
@@ -140,7 +140,7 @@ screen.addEventListener('click',e=>{
  case 'menu':view='menu';break;
  case 'help':view='help';break;
  case 'settings':view='settings';break;
- case 'setup':if(g){setup=[...g.names];pack=g.pack??pack;}view='setup';break;
+ case 'setup':if(g){setup=[...g.names];pack=packOptions.some(o=>o.id===g.pack)?g.pack:'todos';}view='setup';break;
  case 'continue':if(!g)return;view='game';break;
  case 'add': case 'remove': read(screen.querySelector('form'));if(b.dataset.do==='add')setup.push('');else setup.pop();render();if(b.dataset.do==='add')screen.querySelector('input:last-child[name="p'+(setup.length-1)+'"]')?.focus();return;
  case 'deal':if(!deal(g))return;break;
@@ -150,7 +150,7 @@ screen.addEventListener('click',e=>{
  case 'award':if(!award(g,selected))return;break;
  case 'advance':advance(g);break;
  case 'finish':if(g.phase!=='result'||!finish(g))return;celebrateNextEnd=true;break;
- case 'replay':g=create(g.names,Math.random,g.pack??'clasico');break;
+ case 'replay':g=create(g.names,Math.random,g.pack??'todos');break;
  default:return;
  }
  selected=null;save();render(true);

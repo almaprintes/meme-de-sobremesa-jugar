@@ -1,4 +1,4 @@
-import {images,captions,captionCodes,indicesFor} from './deck.mjs';
+import {images,captions,captionCodes,indicesFor} from './deck.mjs?v=10';
 export const mix = (xs,rng=Math.random) => {const a=[...xs];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const HAND_SIZE=4;
 const RULES=3;
@@ -6,7 +6,8 @@ export const roundPicture=(g)=>g.pics[0];
 export const judgeFor=(g)=>g.round%g.names.length;
 const picturesFor=(g)=>(g.images??images).flatMap((pic,i)=>
  (g.pack==='clasico'?!pic[3]:g.pack==='todos'?!!pic[3]:pic[4]===g.pack)?[i]:[]);
-export function create(names,rng=Math.random,pack='clasico'){
+export function create(names,rng=Math.random,pack='todos'){
+ if(pack==='clasico')pack='todos';
  if(names.length<3||names.length>8||new Set(names.map(n=>n.toLocaleLowerCase('es'))).size!==names.length)throw Error('Pon entre 3 y 8 nombres distintos.');
  const available=indicesFor(pack);
  if(available.length<3)throw Error('Elige un mazo con al menos tres imágenes.');
@@ -93,7 +94,10 @@ export function advance(g,rng=Math.random){
  for(const {id} of g.picks)used.add(id);
  g.used=[...used];g.round++;g.picks=[];
  const previous=g.pics.shift();
- if(!g.pics.length)g.pics=nextPicture(g,previous,rng);
+ if(g.pack==='clasico'){
+  // Preserve the meme being judged, then use photos from the next round onward.
+  g.pack='todos';g.images=images;g.pics=nextPicture(g,previous,rng);
+ }else if(!g.pics.length)g.pics=nextPicture(g,previous,rng);
  g.pic=roundPicture(g);
  g.phase='intro';
  return true;
