@@ -26,7 +26,7 @@ function render(focus=false){
  else if(g.phase==='intro')screen.innerHTML=head(round(),'La foto de la ronda','Juez: <strong>'+esc(g.names[judgeFor(g)])+'</strong>. '+(g.round===0?'El resto recibe cuatro frases y elige una.':'Conserváis vuestras frases y reponéis la que jugasteis. Los turnos se sortean de nuevo.'))+picture()+'<div class="actions">'+button('Repartir cartas','deal')+'</div>';
  else if(g.phase==='pass'||g.phase==='judgePass'){
  const voter=g.phase==='judgePass';const p=voter?g.judge:g.turns[g.turn];
- screen.innerHTML='<div class="panel pass"><span class="emoji" aria-hidden="true">'+(voter?'🏆':'🤫')+'</span>'+head(round(),esc(g.names[p]),voter?'Te toca juzgar. Las frases salen mezcladas y sin nombres.':'Pásale el móvil. Las cartas se verán solo al tocar el botón.')+button(voter?'Ver frases finalistas':'Ver mis cartas',voter?'vote':'pick')+'</div>';
+ screen.innerHTML='<div class="panel pass handoff'+(voter?' handoff-judge':'')+'"><p class="kicker">'+round()+' · '+(voter?'Turno del juez':'Cambio de turno')+'</p><span class="handoff-icon" aria-hidden="true">📲</span><h1 tabindex="-1">Pásale el móvil a <strong class="handoff-name">'+esc(g.names[p])+'</strong></h1><p class="handoff-help">'+(voter?'Cuando tengas el móvil, abre las finalistas. Salen sin nombres.':'Cuando tengas el móvil, abre tus cartas. Nadie más debe verlas.')+'</p>'+button(voter?'Ver frases finalistas':'Ver mis cartas',voter?'vote':'pick')+'</div>';
  }
  else if(g.phase==='pick'||g.phase==='vote'){
  const isVote=g.phase==='vote';const ids=isVote?finalCards(g):g.hands[g.turns[g.turn]];
