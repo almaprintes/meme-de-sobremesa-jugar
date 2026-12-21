@@ -1,0 +1,12 @@
+.house-page .mystery-card{--ink-warm:#ffdab0}
+.mystery-card .mystery-prose{margin:1rem auto;max-width:48ch;text-align:left;line-height:1.62;font-size:clamp(1rem,3.8vw,1.18rem);background:#171224d9;padding:clamp(.85rem,3vw,1.25rem);border:1px solid #deb7875c;border-radius:.9rem}
+.mystery-cases{border:0;margin:0;padding:0;display:grid;gap:.45rem;min-width:0}
+.mystery-cases legend{margin-bottom:.4rem;font-weight:800;color:#ffdaa4}
+.house-page .mystery-cases label{display:flex;align-items:center;gap:.7rem;min-height:56px;padding:.52rem .68rem;background:#1a1229;border:1px solid #e9b18f73;border-radius:.65rem;cursor:pointer}
+.house-page .mystery-cases input[type=radio]{box-sizing:border-box;width:1.05rem;min-height:auto;aspect-ratio:1;flex:none;accent-color:#ffc698;padding:0}
+.mystery-cases label:has(input:checked){border-color:#ffbf96;box-shadow:0 0 .65rem #ee718b68}
+.mystery-cases strong,.mystery-cases small{display:block}
+.mystery-cases small{color:#ebc8d2;margin-top:.2rem}
+.house-page .mystery-answers{grid-template-columns:1fr}
+.mystery-answers button{text-align:left}
+.mystery-card a{color:var(--ink-warm)}
