@@ -9,7 +9,6 @@ html[data-skin]:not([data-skin=clasico]) body.family-ui{
 }
 html[data-skin]:not([data-skin=clasico]) .family-ui main header.family-header{background:linear-gradient(170deg,var(--base),var(--ground) 80%)}
 html[data-skin]:not([data-skin=clasico]) .family-ui .cover{--menu-gold:var(--season-gold);background:radial-gradient(ellipse at 74% 44%,var(--glow),transparent 62%),linear-gradient(147deg,var(--scene),var(--ground) 76%);border-color:rgba(var(--button-rgb),.55)}
-html[data-skin]:not([data-skin=clasico]) .family-ui .cover::before{background:var(--motif);background-size:var(--motif-size);mask-image:linear-gradient(240deg,#000 5%,transparent 82%);opacity:.75}
 html[data-skin]:not([data-skin=clasico]) .family-ui .cover :is(h1 span,.cover-eyebrow,.cover-meta span){color:var(--season-gold,#fae3aa)}
 html[data-skin]:not([data-skin=clasico]) .family-ui .family-cover .cover-card b{background:radial-gradient(ellipse at 49% 77%,var(--glow),var(--base) 67%,var(--ground));color:var(--tint)}
 html[data-skin]:not([data-skin=clasico]) .family-ui .cover-card-left{background:var(--frame)}
@@ -51,10 +50,10 @@ html[data-skin=halloween], .family-ui .preset[data-preset=halloween]{--diorama:u
 html[data-skin=arcade], .family-ui .preset[data-preset=arcade]{--diorama:url("adorno-arcade.svg");--sello:url("sello-arcade.svg")}
 html[data-skin=estrellas], .family-ui .preset[data-preset=estrellas]{--diorama:url("adorno-estrellas.svg");--sello:url("sello-estrellas.svg")}
 html[data-skin] .family-ui .cover{isolation:isolate}
-html[data-skin] body.family-ui .cover::before{
+html[data-skin] .family-ui .cover::before{
  background:var(--diorama) center / 100% 100% no-repeat,var(--motif,none);
  mask-image:none;opacity:.92}
-html[data-skin=clasico] body.family-ui .cover::before{opacity:.63}
+html[data-skin=clasico] .family-ui .cover::before{opacity:.63}
 .family-ui .cover-inner> :is(h1,.cover-copy,.cover-eyebrow,.cover-meta){position:relative;text-shadow:0 2px 6px #160c20,0 1px 14px #110c1b}
 html[data-skin] .family-ui .family-cover .cover-card-front b{
  font-size:0;background:var(--sello) center / 90% 90% no-repeat,radial-gradient(ellipse at 60% 70%,var(--glow,#a76aa377),var(--base,#432647) 62%,var(--ground,#241323))}
@@ -82,10 +81,10 @@ html[data-skin] .family-ui .portal .box-art{isolation:isolate}
 .family-ui .preset :is(strong,small){position:relative;text-shadow:0 1px 5px #0e0a17,0 1px 10px #0e0a17}
 html[data-skin] .family-ui .prefs-preview{border:1px solid rgba(var(--card-rgb),.42);border-radius:.7rem;padding:.6rem;background:linear-gradient(90deg,#120a1dc9,#120a1d29),var(--diorama) center / 100% 100% no-repeat}
 @media(min-width:660px){
- html[data-skin] body.family-ui .cover::before{mask-image:linear-gradient(90deg,#0007 0%,#0008 40%,#000 57%)}
+ html[data-skin] .family-ui .cover::before{mask-image:linear-gradient(90deg,#0007 0%,#0008 40%,#000 57%)}
 }
 @media(max-width:659px){
- html[data-skin] body.family-ui .cover::before{background-size:108% 100%;background-position:center}
+ html[data-skin] .family-ui .cover::before{background-size:108% 100%;background-position:center}
  html[data-skin] .family-ui .cover-art::before{left:3%;bottom:-1%}
  html[data-skin] .family-ui .cover-art::after{right:1%;top:0}
 }
