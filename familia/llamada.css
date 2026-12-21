@@ -1,0 +1,24 @@
+
+.house-page .call-card{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(1.05rem,4vw,2.4rem);margin-block:1rem;border:1px solid #efb78a69;border-radius:1.15rem;box-shadow:0 12px 38px #0f071b80;background:radial-gradient(ellipse at 50% 4%,#7b344b 0,transparent 58%),linear-gradient(160deg,#2c1c37,#161224 74%);color:#fff2e4}
+.house-page .call-card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 5px),var(--diorama,none) center/100% 100% no-repeat;opacity:.27}
+.house-page .call-card .eyebrow{letter-spacing:.13em;color:#ffcc9b}
+.house-page .call-card h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.05}
+.house-page .call-card h1 em{color:#ffd197}
+.house-page .call-card h1:focus{outline:none}
+.house-page .call-card .lead{margin:.65rem auto 1rem;max-width:42ch}
+.house-page .call-symbol{display:grid;place-items:center;width:4.15rem;aspect-ratio:1;margin:.75rem auto;font-size:2.45rem;border:1px solid #ffbc87;color:#fff0d5;background:#6c263d;border-radius:50%;box-shadow:0 0 1.6rem #ea557b77,inset 0 0 .7rem #ffbc8755}
+.house-page .call-actions,.house-page .call-options{display:flex;justify-content:center;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+.house-page .call-card blockquote,.house-page .call-log{padding:1rem;margin:.9rem auto;color:#fff1dc;max-width:45ch;border:1px solid #fcbf795e;background:#21152fe8;border-radius:.9rem}
+.house-page .call-card blockquote{font-size:clamp(1.05rem,4vw,1.43rem);line-height:1.46}
+.house-page .call-note{color:#e4cddd;margin:.9rem 0 0}
+.house-page .call-form{display:grid;gap:.75rem;max-width:28rem;text-align:left;margin:1rem auto}
+.house-page .call-form label:not(.call-toggle){display:grid;gap:.3rem}
+.house-page .call-form :is(select,input:not([type=checkbox])){box-sizing:border-box;min-width:0;width:100%;min-height:44px;background:#1a1229;border:1px solid #d5a2969a;border-radius:.6rem;color:#fff4ea;padding:.6rem;font:inherit}
+.house-page .call-toggle{display:flex;min-height:44px;align-items:center;gap:.5rem}
+.house-page .call-toggle input{width:1.2rem;height:1.2rem}
+.house-page .call-error{color:#ffd095}
+.house-page .call-log ul{text-align:left;padding-left:1.2rem}
+.house-page .call-log li+li{margin-top:.55rem}
+.house-page .call-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:36rem;margin-inline:auto}
+.house-page .call-card button{min-height:44px}
+@media(max-width:390px){.house-page .call-options{grid-template-columns:1fr}}
