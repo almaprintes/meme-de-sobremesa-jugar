@@ -1,5 +1,5 @@
 import './apariencia.mjs?v=2';
-import CASES from './misterios-casos.mjs?v=1';
+import CASES from './misterios-casos.mjs?v=2';
 const KEY='sobremesa-misterios-v1', root=document.querySelector('#calls');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(id,label,p=false)=>'<button type="button" class="button '+(p?'primary':'quiet')+'" data-act="'+id+'">'+label+'</button>';

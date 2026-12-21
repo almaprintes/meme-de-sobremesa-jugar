@@ -2,14 +2,14 @@ export default [
  {
   "title": "No es mi voz",
   "tag": "Identidades · La noche de la mudanza",
-  "intro": "La tía Inés os dejó la casa y una instrucción: antes de medianoche, dad cuerda al reloj del recibidor. Habéis venido a vaciarla. Bajo las sábanas, los muebles parecen gente sentada esperando. A las once y cincuenta y siete, el reloj se para. El teléfono, que está encima de una caja sin enchufar, empieza a sonar.",
+  "intro": "La tía Inés murió hace una semana. Esta noche habéis vuelto a su casa a recoger a Siroco, su gato. No pensáis quedaros: traéis el transportín y dejáis la puerta de la calle entornada. Mientras buscáis al gato, encontráis una nota de Inés pegada al reloj del recibidor: «Si el reloj se para, dadle cuerda antes de medianoche». Miráis la hora en el móvil: las once y cincuenta y siete. En ese momento se corta el tic-tac. Suena el móvil. Número oculto.",
   "first": [
    "Número oculto",
-   "Soy Inés. No deis cuerda al reloj. En el sótano hay una puerta verde. Abridla y dejad el teléfono en el umbral."
+   "Soy yo, Inés. No hagáis caso a la nota del reloj. Siroco está en el sótano. Abrid la puerta verde y dejad el móvil en el umbral. Yo lo llamaré."
   ],
   "private": [
-   "Remitente: Inés",
-   "Si la llamada ha usado mi nombre, pedidle que os cuente lo del gato. Se llamaba Siroco. Cuando alguien decía su nombre dos veces, venía aunque estuviera dormido."
+   "Mensaje programado · Inés",
+   "Si alguien llama diciendo que soy yo, preguntadle por qué Siroco se esconde cuando oye mi voz por teléfono. Solo acude cuando le digo su nombre dos veces en persona. Si lo oís maullar, fijaos de dónde viene."
   ],
   "decision": "¿Cómo comprobáis quién está al otro lado?",
   "branches": [
@@ -17,15 +17,15 @@ export default [
     "choice": "Preguntar por Siroco",
     "kind": "call",
     "from": "Número oculto",
-    "message": "¿Siroco? Claro. Siroco, Siroco. ¿Ves? Ya os he contestado. Ahora abrid.",
-    "detail": "Tras el segundo «Siroco», oís un maullido. No viene del sótano: sale de detrás del reloj. En la pared hay una chapita con el nombre del gato y una flecha hacia la cuerda."
+    "message": "¿Que se esconde? No digáis tonterías. Siroco. Siroco. ¿Lo oís? Está aquí. Abrid la puerta.",
+    "detail": "Tras el segundo «Siroco» oís un maullido. No viene del sótano: sale de detrás del reloj. Si el gato está aquí, ¿quién acaba de pediros que abráis la puerta?"
    },
    {
     "choice": "Examinar el reloj del recibidor",
     "kind": "text",
     "from": "Un número sin nombre",
-    "message": "No toquéis el reloj. Es demasiado tarde. La puerta verde está abierta.",
-    "detail": "La puerta verde sigue cerrada. Detrás del reloj encontráis una nota manuscrita: «La voz puede repetirme, pero no puede salir si el reloj sigue andando». Debajo, el dibujo de un gato."
+    "message": "No toquéis el reloj. Siroco acaba de salir del sótano. La puerta verde está abierta.",
+    "detail": "La puerta verde sigue cerrada. La voz acaba de mentir. Detrás del reloj encontráis a Siroco hecho un ovillo y otra nota de Inés: «Mientras el reloj ande, la voz no podrá cruzar el umbral»."
    }
   ],
   "final": "Queda un minuto. ¿Qué hacéis?",
@@ -33,7 +33,7 @@ export default [
    [
     "Dar cuerda al reloj",
     "La voz se queda al otro lado",
-    "El reloj vuelve a latir y la llamada se corta a mitad de una palabra. Siroco sale de detrás de la caja y se despereza. A medianoche solo se oye el ronroneo.",
+    "Al dar cuerda al reloj, la llamada se corta a mitad de una palabra. Siroco sale de su escondite y se mete solo en el transportín. Cerráis la puerta al salir. Esta vez ya no suena el móvil.",
     true
    ],
    [
@@ -45,7 +45,7 @@ export default [
    [
     "Colgar y salir sin tocar nada",
     "La llamada sigue abierta",
-    "Llegáis al coche. La pantalla marca las once y cincuenta y siete. En cada ventana se enciende la misma silueta. No bastaba con colgar: había que poner el reloj en marcha.",
+    "Al volver por la puerta de la calle, entráis otra vez en el recibidor. En el móvil siguen siendo las once y cincuenta y siete. La llamada no necesitaba que descolgarais: necesitaba que dejarais el reloj parado.",
     false
    ]
   ]
