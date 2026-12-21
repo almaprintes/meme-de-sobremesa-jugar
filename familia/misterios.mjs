@@ -9,7 +9,6 @@ let g=null, screen='menu', ringing=0, ctx, bellNodes=[], voice=null;
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Number.isInteger(x.case)&&CASES[x.case]&&Array.isArray(x.names)&&x.names.length>=3&&x.names.length<=8&&x.names.every(n=>typeof n==='string'&&n.length<=22)&&Number.isInteger(x.target)&&x.names[x.target]&&valid.includes(x.phase)&&[null,0,1].includes(x.branch)&&[null,0,1,2].includes(x.pick)&&(!(x.phase==='end')||x.pick!==null)&&(!['follow-ring','follow','verdict','end'].includes(x.phase)||x.branch!==null))g=x;}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(g));}catch{}};
 function audioReady(){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;ctx??=new Audio();const p=ctx.resume();p?.catch(()=>{});}catch{}}
-function stop(){clearTimeout(ringing);ringing=0;for(const n of bellNodes){try{n.stop();}catch{}}bellNodes=[];try{if(voice)window.speechSynthesis?.cancel();}catch{}voice=null;}
 function bell(){if(!g.sound||!ctx||ctx.state!=='running')return;
  try{const t=ctx.currentTime+.02;for(const offset of [0,.28,1.15,1.43])for(const f of [440,554]){const n=ctx.createOscillator(),v=ctx.createGain();n.type='triangle';n.frequency.value=f;v.gain.setValueAtTime(.001,t+offset);v.gain.exponentialRampToValueAtTime(.12,t+offset+.035);v.gain.exponentialRampToValueAtTime(.001,t+offset+.22);n.connect(v);v.connect(ctx.destination);bellNodes.push(n);n.onended=()=>{n.disconnect();v.disconnect();bellNodes=bellNodes.filter(o=>o!==n);};n.start(t+offset);n.stop(t+offset+.225);}}catch{}
 }
